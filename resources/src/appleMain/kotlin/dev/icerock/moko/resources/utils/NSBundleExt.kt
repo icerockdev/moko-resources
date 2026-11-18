@@ -4,26 +4,23 @@
 
 package dev.icerock.moko.resources.utils
 
-import dev.icerock.moko.resources.apple.native.ResourcesBundleAnchor
 import kotlinx.cinterop.ExperimentalForeignApi
+import kotlinx.cinterop.alloc
+import kotlinx.cinterop.memScoped
+import kotlinx.cinterop.ptr
+import kotlinx.cinterop.staticCFunction
+import kotlinx.cinterop.toKString
 import platform.Foundation.NSBundle
 import platform.Foundation.NSDirectoryEnumerator
 import platform.Foundation.NSFileManager
 import platform.Foundation.NSLog
 import platform.Foundation.NSURL
 import platform.Foundation.pathExtension
+import platform.posix.Dl_info
+import platform.posix.dladdr
 
 fun NSBundle.Companion.loadableBundle(identifier: String): NSBundle {
-    // we should use search by our class because dynamic framework with resources can be placed in
-    //  external directory, not inside app directory (NSBundle.main). for example in case of
-    //  SwiftUI preview - app directory empty, but dynamic framework with resources will be in
-    //  different directory (DerivedData)
-    // more details inside resources-build-logic/src/main/kotlin/apple-bundle-searcher-convention.gradle.kts
-    @OptIn(ExperimentalForeignApi::class)
-    val rootBundle: NSBundle = requireNotNull(ResourcesBundleAnchor.getResourcesBundle()) {
-        "root NSBundle can't be found"
-    }
-    val bundlePath: String = rootBundle.bundlePath
+    val bundlePath: String = resourceSearchRoot.bundlePath
 
     val enumerator: NSDirectoryEnumerator = requireNotNull(
         NSFileManager.defaultManager.enumeratorAtPath(bundlePath)
@@ -47,6 +44,32 @@ fun NSBundle.Companion.loadableBundle(identifier: String): NSBundle {
     }
 
     throw IllegalArgumentException("bundle with identifier $identifier not found")
+}
+
+private val resourceSearchRoot: NSBundle by lazy {
+    resourceImagePath()?.let(::findCodeBundle) ?: NSBundle.mainBundle
+}
+
+// Find the image containing our code, not the app that loaded it. SwiftUI previews can
+// load the framework from DerivedData, outside NSBundle.mainBundle (issue #747).
+@OptIn(ExperimentalForeignApi::class)
+private fun resourceImagePath(): String? = memScoped {
+    val info = alloc<Dl_info>()
+    val anchor = staticCFunction<Unit> { }
+    if (dladdr(anchor, info.ptr) == 0) null else info.dli_fname?.toKString()
+}
+
+private fun findCodeBundle(imagePath: String): NSBundle? {
+    var directory = imagePath.substringBeforeLast('/', missingDelimiterValue = "")
+    while (directory.isNotEmpty()) {
+        when (directory.substringAfterLast('.', missingDelimiterValue = "")) {
+            "framework", "xctest", "bundle", "appex", "app" -> {
+                NSBundle.bundleWithPath(directory)?.let { return it }
+            }
+        }
+        directory = directory.substringBeforeLast('/', missingDelimiterValue = "")
+    }
+    return null
 }
 
 var isBundleSearchLogEnabled = false

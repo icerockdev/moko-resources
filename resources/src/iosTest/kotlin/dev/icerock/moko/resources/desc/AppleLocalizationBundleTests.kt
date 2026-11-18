@@ -5,11 +5,19 @@
 package dev.icerock.moko.resources.desc
 
 import dev.icerock.moko.resources.StringResource
+import dev.icerock.moko.resources.utils.loadableBundle
 import platform.Foundation.NSBundle
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
 class AppleLocalizationBundleTests {
+
+    @Test
+    fun findsResourcesInTestExecutableBundle() {
+        val identifier = "dev.icerock.moko.resources.tests.MR"
+
+        assertEquals(identifier, NSBundle.loadableBundle(identifier).bundleIdentifier)
+    }
 
     @Test
     fun localizedStringWithLocalizationCaseTest() {
