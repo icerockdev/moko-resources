@@ -35,7 +35,7 @@ kotlin {
         commonMain {
             dependencies {
                 api(libs.coroutines.core)
-                api(libs.moko.resources)
+                api(moko.resources)
             }
         }
         commonTest {

@@ -300,6 +300,30 @@ internal fun FileSpec.Builder.addJsAccessorFileStringsLoaderProperty() {
     )
 }
 
+internal fun TypeSpec.Builder.addAndroidImagesPlatformResourceProperty(
+    imageNames: List<String>,
+    modifier: KModifier? = null,
+) {
+    addContainerPlatformDetailsProperty(
+        initializer = CodeBlock.builder()
+            .add("${PlatformDetails.platformDetailsClass}(\n")
+            .indent()
+            .add("imageNames = {\n")
+            .indent()
+            .add("listOf(\n")
+            .indent()
+            .apply { imageNames.forEach { add("%S,\n", it) } }
+            .unindent()
+            .add(")\n")
+            .unindent()
+            .add("}\n")
+            .unindent()
+            .add(")")
+            .build(),
+        modifier = modifier
+    )
+}
+
 private fun TypeSpec.Builder.addContainerPlatformDetailsProperty(
     initializer: CodeBlock,
     modifier: KModifier? = null,
