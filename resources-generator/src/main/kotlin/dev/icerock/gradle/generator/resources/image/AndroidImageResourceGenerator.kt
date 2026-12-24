@@ -10,7 +10,7 @@ import com.squareup.kotlinpoet.CodeBlock
 import com.squareup.kotlinpoet.KModifier
 import com.squareup.kotlinpoet.TypeSpec
 import dev.icerock.gradle.generator.PlatformResourceGenerator
-import dev.icerock.gradle.generator.addEmptyPlatformResourceProperty
+import dev.icerock.gradle.generator.addAndroidImagesPlatformResourceProperty
 import dev.icerock.gradle.metadata.resource.ImageMetadata
 import org.slf4j.Logger
 import java.io.File
@@ -38,7 +38,11 @@ internal class AndroidImageResourceGenerator(
         metadata: List<ImageMetadata>,
         modifier: KModifier?,
     ) {
-        builder.addEmptyPlatformResourceProperty(modifier)
+        // values() of the container uses the same order, so the names can be matched to the images
+        builder.addAndroidImagesPlatformResourceProperty(
+            imageNames = metadata.map { it.key },
+            modifier = modifier
+        )
     }
 
     override fun generateResourceFiles(data: List<ImageMetadata>) {

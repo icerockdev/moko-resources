@@ -8,7 +8,6 @@ sqldelight = "2.0.2"
 kx-datetime = "0.6.1"
 uuid = "0.8.4"
 kodein = "7.23.1"
-moko-resources = "0.24.5"
 wrappers = "1.0.0-pre.839"
 kotlin = "2.3.20"
 compose-multiplatform = "1.7.1"
@@ -44,8 +43,6 @@ kotlinx-datetime = { group = "org.jetbrains.kotlinx", name = "kotlinx-datetime",
 uuid = { group = "com.benasher44", name = "uuid", version.ref = "uuid" }
 kodein-di = { group = "org.kodein.di", name = "kodein-di", version.ref = "kodein" }
 kodein-android = { group = "org.kodein.di", name = "kodein-di-framework-android-x", version.ref = "kodein" }
-moko-resources = { group = "dev.icerock.moko", name = "resources", version.ref = "moko-resources" }
-moko-resources-compose = { group = "dev.icerock.moko", name = "resources-compose", version.ref = "moko-resources" }
 wrappers-js = { group = "org.jetbrains.kotlin-wrappers", name = "kotlin-js", version.ref = "wrappers" }
 wrappers-web = { group = "org.jetbrains.kotlin-wrappers", name = "kotlin-web", version.ref = "wrappers" }
 kotest-assertions-core = { group = "io.kotest", name = "kotest-assertions-core", version.ref = "kotest" }
