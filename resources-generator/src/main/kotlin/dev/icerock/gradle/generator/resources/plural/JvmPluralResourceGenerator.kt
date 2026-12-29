@@ -17,7 +17,7 @@ import dev.icerock.gradle.generator.addJvmPlatformResourceBundleProperty
 import dev.icerock.gradle.generator.addJvmPlatformResourceClassLoaderProperty
 import dev.icerock.gradle.generator.localization.LanguageType
 import dev.icerock.gradle.metadata.resource.PluralMetadata
-import dev.icerock.gradle.utils.convertXmlStringToLocalization
+import dev.icerock.gradle.utils.convertXmlStringToJvmLocalization
 import java.io.File
 
 internal class JvmPluralResourceGenerator(
@@ -93,7 +93,7 @@ internal class JvmPluralResourceGenerator(
                 "$key.$quantity" to value
             }
             keysWithPlurals.joinToString("\n") { (key, value) ->
-                "$key = ${value.convertXmlStringToLocalization()}"
+                "$key = ${value.convertXmlStringToJvmLocalization()}"
             }
         }.joinToString("\n")
 
