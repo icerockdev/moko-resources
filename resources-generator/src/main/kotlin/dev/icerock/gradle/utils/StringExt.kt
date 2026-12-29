@@ -84,6 +84,12 @@ internal fun String.convertXmlStringToLocalization(): String {
         }
 }
 
+internal fun String.convertXmlStringToJvmLocalization(): String {
+    val value = convertXmlStringToLocalization()
+    // Properties skips whitespace after the separator until the first escaped space.
+    return if (value.startsWith(' ')) "\\$value" else value
+}
+
 internal fun String.convertXmlStringToApplePluralLocalization(): String {
     return StringEscapeUtils
         .unescapeXml(this)

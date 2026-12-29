@@ -16,7 +16,7 @@ import dev.icerock.gradle.generator.addJvmPlatformResourceBundleProperty
 import dev.icerock.gradle.generator.addJvmPlatformResourceClassLoaderProperty
 import dev.icerock.gradle.generator.localization.LanguageType
 import dev.icerock.gradle.metadata.resource.StringMetadata
-import dev.icerock.gradle.utils.convertXmlStringToLocalization
+import dev.icerock.gradle.utils.convertXmlStringToJvmLocalization
 import java.io.File
 
 internal class JvmStringResourceGenerator(
@@ -85,7 +85,7 @@ internal class JvmStringResourceGenerator(
         val stringsFile = File(localizationDir, "$fileDirName.properties")
 
         val content: String = strings.map { (key, value) ->
-            "$key = ${value.convertXmlStringToLocalization()}"
+            "$key = ${value.convertXmlStringToJvmLocalization()}"
         }.joinToString("\n")
 
         stringsFile.writeText(content)
